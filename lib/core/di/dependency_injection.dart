@@ -8,9 +8,12 @@ final GetIt getIt = GetIt.instance;
 
 Future<void> setupDependencies() async {
   // Services
+  final storageService = StorageService();
+  await storageService.init();
+  
   getIt.registerSingleton<ApiService>(ApiService());
+  getIt.registerSingleton<StorageService>(storageService);
   getIt.registerSingleton<AuthService>(AuthService());
-  getIt.registerSingleton<StorageService>(StorageService());
   getIt.registerSingleton<VideoService>(VideoService());
   
   // Repositories
